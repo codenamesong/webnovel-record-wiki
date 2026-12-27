@@ -90,7 +90,7 @@
   function noteList() {
     const list = document.getElementById('journal-items');
     if (!list) return;
-    list.innerHTML = journalNotes.map(note => `<button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')}</strong><span>${escape(maskWorkTitle(note.title || ''))}</span></button>`).join('');
+    list.innerHTML = journalNotes.length ? journalNotes.map(note => `<div class="journal-row ${note.id === activeNoteId ? 'active' : ''}"><button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')}</strong><span>${escape(maskWorkTitle(note.title || ''))}</span></button><button type="button" class="journal-delete" data-delete-note-id="${escape(note.id)}" aria-label="${escape(note.episode || '회차 미입력')} 기록 삭제" title="기록 삭제">×</button></div>`).join('') : '<p class="journal-empty">아직 기록이 없습니다.</p>';
   }
 
   function showLegacySummary(note) {
@@ -150,6 +150,29 @@
     const saveButton = document.getElementById('journal-save');
     saveButton.textContent = stored ? '저장됨' : '저장 실패';
     setTimeout(() => { if (saveButton.isConnected) saveButton.textContent = '저장'; }, 1600);
+  }
+
+  function deleteJournalNote(id) {
+    const note = journalNotes.find(item => item.id === id);
+    if (!note || !window.confirm('이 기록을 삭제할까요?')) return;
+    const previousNotes = journalNotes;
+    journalNotes = journalNotes.filter(item => item.id !== id);
+    if (!saveJournalStorage()) {
+      journalNotes = previousNotes;
+      window.alert('기록을 삭제하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+      return;
+    }
+    if (activeNoteId === id) {
+      activeNoteId = journalNotes[0]?.id || null;
+      if (activeNoteId) loadJournalNote(activeNoteId);
+      else {
+        document.getElementById('note-title').value = displayedWorkTitle;
+        document.getElementById('note-episode').value = '';
+        document.getElementById('note-body').value = '';
+        showLegacySummary(null);
+      }
+    }
+    noteList();
   }
 
   function startNewNote() {
@@ -233,8 +256,9 @@
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();}});
   document.querySelector('.menu-toggle').addEventListener('click',e=>{const open=document.getElementById('sidebar').classList.toggle('visible');e.currentTarget.setAttribute('aria-expanded',String(open));});
   document.addEventListener('click',e=>{
-    const a=e.target.closest('a'); if(a){const href=a.getAttribute('href')||'';if(href.startsWith('#')&&!/^#(?:home|doc\/|source\/|sources$|questions$|search)/.test(href)){e.preventDefault();const target=document.getElementById(decodeURIComponent(href.slice(1)));if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('highlight-target');setTimeout(()=>target.classList.remove('highlight-target'),2500);}}}
+    const a=e.target.closest('a'); if(a){const href=a.getAttribute('href')||'';if(href.startsWith('#')&&!/^#(?:home|doc\/|source\/|sources$|questions$|search|journal$)/.test(href)){const target=document.getElementById(decodeURIComponent(href.slice(1)));if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('highlight-target');setTimeout(()=>target.classList.remove('highlight-target'),2500);}}}
     const download=e.target.closest('#download-source');if(download){const item=data.sources.find(s=>s.id===download.dataset.id);const url=URL.createObjectURL(new Blob([item.text],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=item.filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+    const deleteNote=e.target.closest('[data-delete-note-id]');if(deleteNote){deleteJournalNote(deleteNote.dataset.deleteNoteId);return;}
     const note=e.target.closest('[data-note-id]');if(note)loadJournalNote(note.dataset.noteId);
     if(e.target.closest('#journal-save'))saveCurrentNote();
     if(e.target.closest('#journal-new'))startNewNote();
