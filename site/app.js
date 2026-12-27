@@ -4,6 +4,9 @@
   const main = document.getElementById('main');
   const search = document.getElementById('global-search');
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fullWorkTitle = '괴담에 떨어져도 출근을 해야 하는구나';
+  const displayedWorkTitle = '괴담에 ■■■■ 출근을 ■■ ■■구나';
+  const maskWorkTitle = value => String(value || '').replaceAll(fullWorkTitle, displayedWorkTitle);
   const notesKey = 'gw-record-notes-v2';
   let journalNotes = readJournalNotes();
   let activeNoteId = journalNotes[0]?.id || null;
@@ -36,9 +39,9 @@
     }
   }
   const title = (eyebrow, heading, description) => `<div class="page-title"><div class="eyebrow">${eyebrow}</div><h1>${escape(heading)}</h1><p>${escape(description)}</p></div>`;
-  const pageNames = {home:'시작하기',sources:'원문 보관함',questions:'검증 질문',search:'검색 결과',journal:'웹소설 기록장'};
+  const pageNames = {home:'시작하기',sources:'원문 보관함',questions:'검증 질문',search:'검색 결과',journal:'Story Notes'};
   function home() {
-    return `<section class="wiki-home"><h1>괴담출근 Wiki</h1><nav aria-label="위키 문서"><a href="#doc/story">사건 흐름</a><a href="#doc/people">인물 관계</a><a href="#doc/world">세계관과 괴담</a><a href="#sources">원문 보관함</a><a href="#questions">검증 질문</a><a href="#journal">웹소설 기록장</a></nav></section>`;
+    return `<section class="wiki-home"><h1>괴담출근 Wiki</h1><nav aria-label="위키 문서"><a href="#doc/story">사건 흐름</a><a href="#doc/people">인물 관계</a><a href="#doc/world">세계관과 괴담</a><a href="#sources">원문 보관함</a><a href="#questions">검증 질문</a><a href="#journal">Story Notes</a></nav></section>`;
   }
   function reader(id) {
     const doc = data.docs[id];
@@ -68,14 +71,14 @@
     return title('READ  /  CHECK  /  VERIFY','질문으로 확인하기','위키에 답이 있는 질문 2개, 아직 답이 없는 질문 1개입니다.')+`<p class="q-intro">질문을 누르면 준비된 답변과 근거 문서가 펼쳐집니다. 이 화면은 위키에 기록된 검증 사례를 보여 줍니다.</p>${data.questions.map(q=>`<details class="question-card" id="question-${q.id}"><summary><span class="question-number">0${q.id}</span><span class="question-title">${escape(q.question)}</span><span class="answer-state ${q.known?'':'unknown'}">${q.known?'답 있음':'답 없음'}</span></summary><div class="question-answer"><article class="prose">${q.html}</article></div></details>`).join('')}`;
   }
   function journal() {
-    return `<section class="vscode-window" aria-label="웹소설 기록장">
-      <header class="vs-titlebar"><strong>웹소설 기록장</strong><span class="vs-project-name">괴담에 떨어져도 출근을 해야 하는구나</span><a href="#home">Wiki</a></header>
+    return `<section class="vscode-window" aria-label="Story Notes">
+      <header class="vs-titlebar"><strong>Story Notes</strong><span class="vs-project-name">${displayedWorkTitle}</span><a href="#home">Wiki</a></header>
       <div class="vs-workbench">
         <aside class="vs-explorer"><div class="vs-panel-heading"><span>기록</span><button type="button" id="journal-new" class="vs-new-note">+ 새 기록</button></div><div id="journal-items" class="vs-note-files"></div></aside>
         <section class="vs-editor-area">
           <div class="vs-editor-top"><span>회차 기록</span><button type="button" id="journal-save">저장</button></div>
           <section class="vs-editor-content" aria-label="메모 편집">
-            <div class="vs-note-heading"><label class="sr-only" for="note-title">작품</label><input id="note-title" value="괴담에 떨어져도 출근을 해야 하는구나" autocomplete="off" aria-label="작품"><label class="sr-only" for="note-episode">회차</label><input id="note-episode" placeholder="회차" aria-label="회차" inputmode="numeric"></div>
+            <div class="vs-note-heading"><label class="sr-only" for="note-title">작품</label><input id="note-title" value="${displayedWorkTitle}" autocomplete="off" aria-label="작품"><label class="sr-only" for="note-episode">회차</label><input id="note-episode" placeholder="회차" aria-label="회차" inputmode="numeric"></div>
             <textarea id="note-body" spellcheck="false" aria-label="감상 기록"></textarea><div id="legacy-summary" class="legacy-summary" hidden></div>
           </section>
         </section>
@@ -87,7 +90,7 @@
   function noteList() {
     const list = document.getElementById('journal-items');
     if (!list) return;
-    list.innerHTML = journalNotes.map(note => `<button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')}</strong><span>${escape(note.title || '')}</span></button>`).join('');
+    list.innerHTML = journalNotes.map(note => `<button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')}</strong><span>${escape(maskWorkTitle(note.title || ''))}</span></button>`).join('');
   }
 
   function showLegacySummary(note) {
@@ -110,7 +113,7 @@
     const note = journalNotes.find(item => item.id === id);
     if (!note) return;
     activeNoteId = id;
-    document.getElementById('note-title').value = note.title || '';
+    document.getElementById('note-title').value = maskWorkTitle(note.title || '');
     document.getElementById('note-episode').value = note.episode || '';
     document.getElementById('note-body').value = note.body || '';
     showLegacySummary(note);
@@ -127,7 +130,7 @@
     noteList();
     if (activeNoteId && journalNotes.some(item => item.id === activeNoteId)) loadJournalNote(activeNoteId);
     else {
-      document.getElementById('note-title').value = '괴담에 떨어져도 출근을 해야 하는구나';
+      document.getElementById('note-title').value = displayedWorkTitle;
       showLegacySummary(null);
       updateNoteStatus();
     }
@@ -151,7 +154,7 @@
 
   function startNewNote() {
     activeNoteId = 'note-' + Date.now();
-    document.getElementById('note-title').value = '괴담에 떨어져도 출근을 해야 하는구나';
+    document.getElementById('note-title').value = displayedWorkTitle;
     document.getElementById('note-episode').value = '';
     document.getElementById('note-body').value = '';
     showLegacySummary(null);
