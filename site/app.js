@@ -68,27 +68,23 @@
     return title('READ  /  CHECK  /  VERIFY','질문으로 확인하기','위키에 답이 있는 질문 2개, 아직 답이 없는 질문 1개입니다.')+`<p class="q-intro">질문을 누르면 준비된 답변과 근거 문서가 펼쳐집니다. 이 화면은 위키에 기록된 검증 사례를 보여 줍니다.</p>${data.questions.map(q=>`<details class="question-card" id="question-${q.id}"><summary><span class="question-number">0${q.id}</span><span class="question-title">${escape(q.question)}</span><span class="answer-state ${q.known?'':'unknown'}">${q.known?'답 있음':'답 없음'}</span></summary><div class="question-answer"><article class="prose">${q.html}</article></div></details>`).join('')}`;
   }
   function journal() {
-    return `<section class="notepad-window" aria-label="웹소설 기록장">
-      <header class="notepad-titlebar"><span class="notepad-icon">▤</span><strong>웹소설 기록장</strong><span class="notepad-work-title">괴담에 떨어져도 출근을 해야 하는구나</span><a href="#home">Wiki 홈</a></header>
-      <div class="notepad-toolbar" aria-label="메모 서식">
-        <button type="button" data-format="heading" title="제목">H1</button><span class="toolbar-separator"></span>
-        <button type="button" data-format="bullet" title="목록">☷</button><span class="toolbar-separator"></span>
-        <button type="button" data-wrap="**" title="굵게"><b>B</b></button><button type="button" data-wrap="*" title="기울임"><i>I</i></button><button type="button" data-wrap="~~" title="취소선"><s>S</s></button>
-        <button type="button" data-format="quote" title="인용 표시">❞</button><span class="toolbar-spacer"></span><button type="button" class="save-note" id="journal-save">저장</button>
-      </div>
-      <div class="journal-layout">
-        <aside class="journal-list"><div class="journal-list-head"><strong>기록</strong><button type="button" id="journal-new">새 메모</button></div><div id="journal-items"></div></aside>
-        <section class="journal-editor" aria-label="메모 편집">
-          <div class="journal-fields"><label>작품<input id="note-title" value="괴담에 떨어져도 출근을 해야 하는구나" autocomplete="off"></label><label>회차<input id="note-episode" placeholder="회차" autocomplete="off"></label></div>
-          <textarea id="note-body" spellcheck="false" placeholder="읽은 회차의 감상을 적으세요." aria-label="감상 기록"></textarea>
-          <div id="legacy-summary" class="legacy-summary" hidden></div>
+    return `<section class="vscode-window" aria-label="웹소설 기록장">
+      <header class="vs-titlebar"><span class="vs-app-icon">▦</span><strong>웹소설 기록장</strong><span class="vs-project-name">괴담에 떨어져도 출근을 해야 하는구나</span><a href="#home">Wiki 홈</a></header>
+      <div class="vs-workbench">
+        <aside class="vs-activity" aria-label="활동"><button class="active" aria-label="탐색기">▤</button><button aria-label="검색">⌕</button></aside>
+        <aside class="vs-explorer"><div class="vs-panel-heading">탐색기</div><div class="vs-section-label">열려 있는 편집기</div><button class="vs-open-file active">▤ <span>기록.md</span></button><div class="vs-section-label vs-folder-label">웹소설 기록</div><div id="journal-items" class="vs-note-files"></div><button type="button" id="journal-new" class="vs-new-note">+ 새 기록</button><div class="vs-explorer-bottom"><a href="#doc/story">사건 흐름</a><a href="#doc/people">인물 관계</a><a href="#doc/world">세계관과 괴담</a></div></aside>
+        <section class="vs-editor-area">
+          <div class="vs-tabs"><div class="vs-tab active"><span>▤</span>기록.md<button type="button" id="journal-save" title="저장">저장</button></div></div>
+          <div class="vs-editor-toolbar" aria-label="서식"><button type="button" data-format="heading" title="제목">H1</button><button type="button" data-format="bullet" title="목록">☷</button><button type="button" data-wrap="**" title="굵게"><b>B</b></button><button type="button" data-wrap="*" title="기울임"><i>I</i></button><button type="button" data-wrap="~~" title="취소선"><s>S</s></button><button type="button" data-format="quote" title="인용">❞</button></div>
+          <div class="vs-breadcrumb"><span>웹소설 기록</span><span>/</span><strong id="vs-current-file">새 기록</strong></div>
+          <div class="vs-editor-scroll"><div class="vs-gutter" id="editor-gutter" aria-hidden="true">1</div><section class="vs-editor-content" aria-label="메모 편집">
+            <div class="vs-note-heading"><label>작품<input id="note-title" value="괴담에 떨어져도 출근을 해야 하는구나" autocomplete="off"></label><label>회차<input id="note-episode" placeholder="회차" autocomplete="off"></label></div>
+            <textarea id="note-body" spellcheck="false" placeholder="읽은 회차를 기록하세요." aria-label="감상 기록"></textarea><div id="legacy-summary" class="legacy-summary" hidden></div>
+          </section></div>
         </section>
-        <aside class="wiki-assistant"><div class="wiki-assistant-head"><strong>Wiki 검색</strong></div>
-          <form id="wiki-question-form"><label for="wiki-question">질문</label><textarea id="wiki-question" rows="3" placeholder="예: 김솔음의 잠입 신분은?" required></textarea><button type="submit">검색</button><small class="wiki-privacy" id="wiki-privacy"></small></form>
-          <div id="wiki-tool-result" class="wiki-tool-result" aria-live="polite"><div class="tool-empty">Wiki 결과가 여기에 표시됩니다.</div></div>
-        </aside>
+        <aside class="vs-wiki"><div class="vs-panel-heading">WIKI</div><form id="wiki-question-form"><label class="sr-only" for="wiki-question">질문</label><textarea id="wiki-question" rows="2" placeholder="질문" required></textarea><button type="submit">검색</button></form><div id="wiki-tool-result" class="wiki-tool-result" aria-live="polite"></div></aside>
       </div>
-      <div class="notepad-status"><span id="note-position">줄 1, 열 1</span><span id="note-count">0자</span><span id="note-state">브라우저에 저장</span><span class="status-spacer"></span><span>UTF-8</span></div>
+      <footer class="vs-status"><span id="note-state">브라우저에 저장</span><span id="note-position">줄 1, 열 1</span><span id="note-count">0자</span><span class="vs-status-spacer"></span><span>Markdown</span><span>UTF-8</span></footer>
     </section>`;
   }
 
@@ -134,13 +130,14 @@
     const lines = before.split('\n');
     document.getElementById('note-position').textContent = `줄 ${lines.length}, 열 ${lines.at(-1).length + 1}`;
     document.getElementById('note-count').textContent = `${editor.value.length.toLocaleString()}자`;
+    const gutter = document.getElementById('editor-gutter');
+    if (gutter) gutter.textContent = Array.from({length: Math.max(1, editor.value.split('\n').length)}, (_, i) => i + 1).join('\n');
+    const currentFile = document.getElementById('vs-current-file');
+    if (currentFile) currentFile.textContent = document.getElementById('note-episode').value.trim() ? `${document.getElementById('note-episode').value.trim()}화 기록` : '새 기록';
   }
 
   function bindJournal() {
     if (!document.getElementById('journal-items')) return;
-    document.getElementById('wiki-privacy').textContent = location.protocol === 'file:'
-      ? '파일로 열림. Wiki 발췌만 표시, 메모는 브라우저에 저장'
-      : '서버 연결 시 Solar 답변, 메모는 브라우저에 저장';
     noteList();
     if (activeNoteId && journalNotes.some(item => item.id === activeNoteId)) loadJournalNote(activeNoteId);
     else {
@@ -180,12 +177,12 @@
     const result = window.wikiTool.search(question);
     const target = document.getElementById('wiki-tool-result');
     if (!result.results.length) {
-      target.innerHTML = `<div class="tool-call"><span class="tool-dot"></span>${escape(result.tool)}</div><div class="tool-empty">Wiki에서 찾지 못했습니다.</div>`;
+      target.innerHTML = '<div class="tool-empty">찾지 못했습니다.</div>';
       return;
     }
-    target.innerHTML = `<div class="tool-call"><span class="tool-dot"></span>${escape(result.tool)} 근거</div>${result.results.map(item => `<article class="tool-result-card"><div class="tool-file">${escape(item.path)}</div><p>${escape(item.excerpt)}</p><a href="${escape(item.route)}">문서 열기</a></article>`).join('')}<div class="wiki-answer-loading">답변 준비 중</div>`;
+    target.innerHTML = `${result.results.map(item => `<article class="tool-result-card"><div class="tool-file">${escape(item.title)}</div><p>${escape(item.excerpt)}</p><a href="${escape(item.route)}">문서 열기</a></article>`).join('')}<div class="wiki-answer-loading"></div>`;
     if (location.protocol === 'file:') {
-      target.querySelector('.wiki-answer-loading').textContent = 'Solar 답변은 서버를 열면 표시됩니다.';
+      target.querySelector('.wiki-answer-loading')?.remove();
       return;
     }
     fetch('/api/ask-wiki', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
@@ -193,13 +190,16 @@
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Wiki 모델 연결을 사용할 수 없습니다.');
         if (document.getElementById('wiki-tool-result') !== target) return;
-        target.insertAdjacentHTML('afterbegin', `<article class="wiki-answer"><div class="wiki-answer-label">Wiki 답변</div><p>${escape(payload.answer || '답변을 만들지 못했습니다.').replace(/\n/g, '<br>')}</p><div class="tool-call">도구: ${(payload.tools || []).map(escape).join(', ')}</div><div class="wiki-answer-files">출처: ${(payload.documents || []).map(path => `<a href="${escape(result.results.find(item => item.path === path)?.route || '#doc/index')}">${escape(path)}</a>`).join('  /  ') || '없음'}</div></article>`);
+        const sourceLinks = (payload.documents || []).map(path => {
+          const hit = result.results.find(item => item.path === path);
+          return `<a href="${escape(hit?.route || '#doc/index')}">${escape(hit?.title || path.split('/').at(-1))}</a>`;
+        }).join('  ');
+        target.insertAdjacentHTML('afterbegin', `<article class="wiki-answer"><div class="wiki-answer-label">Wiki 답변</div><p>${escape(payload.answer || '답변을 만들지 못했습니다.').replace(/\n/g, '<br>')}</p><div class="wiki-answer-files">${sourceLinks}</div></article>`);
         target.querySelector('.wiki-answer-loading')?.remove();
       })
       .catch(error => {
         if (document.getElementById('wiki-tool-result') !== target) return;
-        const loading = target.querySelector('.wiki-answer-loading');
-        if (loading) loading.textContent = 'Solar에 연결하지 못했습니다. 위 근거 발췌는 확인할 수 있어요.';
+        target.querySelector('.wiki-answer-loading')?.remove();
       });
   }
 
@@ -253,7 +253,7 @@
     if(e.target.matches('.line-jump')){e.preventDefault();document.querySelectorAll('.source-line.selected').forEach(el=>el.classList.remove('selected'));const row=document.getElementById('line-'+document.getElementById('line-input').value);if(row){row.classList.add('selected');row.scrollIntoView({behavior:'smooth',block:'center'});}}
     if(e.target.matches('#wiki-question-form')){e.preventDefault();runWikiTool(document.getElementById('wiki-question').value.trim());}
   });
-  document.addEventListener('input',e=>{if(e.target.id==='note-body'){updateNoteStatus();const state=document.getElementById('note-state');if(state)state.textContent='수정 중. 저장을 눌러 보관';}});
+  document.addEventListener('input',e=>{if(e.target.id==='note-body'||e.target.id==='note-episode')updateNoteStatus();if(e.target.id==='note-body'){const state=document.getElementById('note-state');if(state)state.textContent='수정 중. 저장을 눌러 보관';}});
   document.addEventListener('keyup',e=>{if(e.target.id==='note-body')updateNoteStatus();});
   window.addEventListener('hashchange',route);route();
 })();
