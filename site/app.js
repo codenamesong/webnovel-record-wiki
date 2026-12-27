@@ -72,7 +72,7 @@
   }
   function journal() {
     return `<section class="vscode-window" aria-label="Story Notes">
-      <header class="vs-titlebar"><strong>Story Notes</strong><span class="vs-project-name">${displayedWorkTitle}</span><a href="#home">Wiki</a></header>
+      <header class="vs-titlebar"><strong>Story Notes</strong><span class="vs-project-name">${displayedWorkTitle}</span><a href="#home">Wiki 보기</a></header>
       <div class="vs-workbench">
         <aside class="vs-explorer"><div class="vs-panel-heading"><span>기록</span><button type="button" id="journal-new" class="vs-new-note">+ 새 기록</button></div><div id="journal-items" class="vs-note-files"></div></aside>
         <section class="vs-editor-area">
@@ -214,6 +214,7 @@
   function route() {
     const [path,queryString='']=(location.hash.slice(1)||'journal').split('?'); const params=new URLSearchParams(queryString); const [page,id]=path.split('/');
     document.body.classList.toggle('journal-mode',page==='journal');
+    document.body.classList.toggle('wiki-mode',page!=='journal');
     document.querySelectorAll('[data-route]').forEach(a=>a.classList.toggle('active',a.dataset.route===path||(page==='source'&&a.dataset.route==='sources')));
     document.getElementById('sidebar').classList.remove('visible'); document.querySelector('.menu-toggle').setAttribute('aria-expanded','false');
     let name=pageNames[page]||'';

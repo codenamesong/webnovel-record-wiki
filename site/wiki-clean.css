@@ -1,0 +1,86 @@
+body.wiki-mode{background:#fff;color:#202020;font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65}
+body.wiki-mode .sidebar{background:#f7f7f7;border:0;padding:24px 16px}
+body.wiki-mode .brand{font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:18px;letter-spacing:0}
+body.wiki-mode .brand-symbol{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:9px;background:#e8e8e8;color:#222;font:700 19px Galmuri9,sans-serif;letter-spacing:0}
+body.wiki-mode .brand-symbol span{color:#222}
+body.wiki-mode .brand-sub{font-size:11px;letter-spacing:1px;color:#666}
+body.wiki-mode .sidebar-rule{display:none}
+body.wiki-mode .nav-label{margin:24px 10px 8px;color:#666;font-size:14px;letter-spacing:0}
+body.wiki-mode .nav-label.spaced{margin-top:20px}
+body.wiki-mode .sidebar nav a{min-height:42px;padding:8px 11px;border-radius:8px;margin:2px 0;color:#333;font-size:16px;font-weight:400;gap:10px}
+body.wiki-mode .sidebar nav a:hover,body.wiki-mode .sidebar nav a.active{background:#e9e9e9;color:#111;font-weight:400}
+body.wiki-mode .nav-icon{color:#666;font-size:14px}
+body.wiki-mode .nav-count{border:0;background:#e9e9e9;color:#444;font-size:13px;line-height:22px}
+body.wiki-mode .sidebar-bottom{border:0;color:#555;font-size:14px}
+body.wiki-mode .sidebar-bottom p,body.wiki-mode .sidebar-bottom>a{color:#666;font-size:14px}
+body.wiki-mode .status-dot{background:#777}
+body.wiki-mode .topbar{height:58px;padding:0 24px;border:0;background:#fff}
+body.wiki-mode .breadcrumb{color:#555;font-size:15px;letter-spacing:0}
+body.wiki-mode .breadcrumb span{margin:0 9px;color:#999}
+body.wiki-mode .breadcrumb strong{color:#222;font-size:16px}
+body.wiki-mode .search-form{width:340px;border:0;border-radius:9px;background:#f3f3f3;padding:5px 8px 5px 12px}
+body.wiki-mode .search-form>span{color:#555}
+body.wiki-mode .search-form input{font-family:inherit;font-size:15px}
+body.wiki-mode .search-form kbd{border:0;background:#e5e5e5;color:#555;font-size:12px}
+body.wiki-mode .search-form button{border:0;border-radius:7px;background:#e5e5e5;color:#222;font-family:inherit;font-size:14px;padding:4px 10px}
+body.wiki-mode main{max-width:none;min-height:calc(100vh - 58px);padding:30px 36px 54px}
+body.wiki-mode .page-footer{display:none}
+body.wiki-mode .eyebrow{display:none}
+body.wiki-mode .page-title{margin:0 0 24px;padding:0;border:0}
+body.wiki-mode .page-title h1{margin:0 0 7px;color:#202020;font-size:28px;font-weight:600;letter-spacing:0;line-height:1.35}
+body.wiki-mode .page-title p{margin:0;color:#666;font-size:16px;line-height:1.6}
+body.wiki-mode .wiki-home{max-width:900px;padding:4px 0}
+body.wiki-mode .wiki-home h1{margin:0 0 20px;color:#202020;font-size:28px;font-weight:600;letter-spacing:0}
+body.wiki-mode .wiki-home nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:820px;border:0}
+body.wiki-mode .wiki-home nav a{display:flex;align-items:center;min-height:54px;padding:11px 15px;border:0;border-radius:9px;background:#f5f5f5;color:#222;font-size:17px}
+body.wiki-mode .wiki-home nav a:hover{background:#eaeaea;text-decoration:none}
+body.wiki-mode .reader-layout{grid-template-columns:minmax(0,1fr) 220px;gap:28px}
+body.wiki-mode .toc{top:80px;border:0;border-radius:10px;background:#f6f6f6;padding:15px;color:#333;font-size:15px}
+body.wiki-mode .toc strong{margin-bottom:9px;color:#222;font-size:16px}
+body.wiki-mode .toc a{margin:4px 0;color:#555;font-size:15px}
+body.wiki-mode .toc a:hover{color:#111}
+body.wiki-mode .toc .sub{font-size:14px}
+body.wiki-mode .prose{color:#222;font-size:17px;line-height:1.8}
+body.wiki-mode .prose>p{margin:0 0 17px}
+body.wiki-mode .prose h2{margin:30px 0 14px;padding:0;border:0;color:#222;font-size:23px;letter-spacing:0;line-height:1.45}
+body.wiki-mode .prose h3{margin:23px 0 10px;color:#333;font-size:19px}
+body.wiki-mode .prose a{color:#333;text-decoration:underline;text-decoration-color:#999;text-underline-offset:3px}
+body.wiki-mode .prose table{border-collapse:separate;border-spacing:0;width:100%;margin:18px 0 24px;background:#fff;color:#222;font-size:14px;line-height:1.65}
+body.wiki-mode .prose th{background:#ededed;color:#222;font-weight:600}
+body.wiki-mode .prose th,body.wiki-mode .prose td{padding:10px 12px;border:0;border-bottom:1px solid #e5e5e5}
+body.wiki-mode .prose code{background:#ededed;color:#222}
+body.wiki-mode .footnote-ref{font-size:13px}
+body.wiki-mode .footnotes{margin-top:30px;padding-top:16px;border-color:#e5e5e5}
+body.wiki-mode .footnotes li{margin-bottom:10px;color:#444;font-size:14px;line-height:1.7}
+body.wiki-mode .footnotes li:target,body.wiki-mode .highlight-target{border-radius:5px;background:#ededed;outline:0}
+body.wiki-mode .search-summary,body.wiki-mode .q-intro{color:#555;font-size:16px}
+body.wiki-mode .search-result,body.wiki-mode .source-card,body.wiki-mode .question-card{margin-bottom:10px;padding:18px;border:0;border-radius:10px;background:#f6f6f6}
+body.wiki-mode .search-result:hover{background:#ededed}
+body.wiki-mode .search-result .result-kind,body.wiki-mode .source-card p,body.wiki-mode .question-number{color:#555;font-size:14px}
+body.wiki-mode .search-result h2,body.wiki-mode .source-card h2{margin:7px 0;font-size:20px;letter-spacing:0}
+body.wiki-mode .search-result p,body.wiki-mode .source-card p{font-size:15px;line-height:1.7}
+body.wiki-mode .search-result mark{border-radius:3px;background:#ddd;color:#111}
+body.wiki-mode .empty-state{padding:28px;border:0;border-radius:10px;background:#f6f6f6;color:#444;text-align:left;font-size:16px}
+body.wiki-mode .empty-state strong{color:#222}
+body.wiki-mode .empty-state p{font-size:15px}
+body.wiki-mode .source-card>a{color:#222;font-size:15px}
+body.wiki-mode .tag,body.wiki-mode .tag.warn{border:0;border-radius:6px;background:#e9e9e9;color:#333;font-size:13px}
+body.wiki-mode .source-controls select,body.wiki-mode .source-controls button,body.wiki-mode .line-jump input,body.wiki-mode .line-jump button{border:0;border-radius:8px;background:#ededed;color:#222;font-family:inherit;font-size:15px}
+body.wiki-mode .source-meta{gap:7px}
+body.wiki-mode .line-jump{flex-wrap:wrap;color:#444;font-size:15px}
+body.wiki-mode .raw-view{border:0;border-radius:10px;background:#f6f6f6;font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.75}
+body.wiki-mode .source-line{min-height:26px}
+body.wiki-mode .source-line:target,body.wiki-mode .source-line.selected{background:#e5e5e5}
+body.wiki-mode .line-number{flex-basis:54px;color:#777;font-size:13px}
+body.wiki-mode .license-note{border:0;color:#555;font-size:14px}
+body.wiki-mode .question-card{padding:0;overflow:hidden}
+body.wiki-mode .question-card summary{padding:15px 18px;gap:12px}
+body.wiki-mode .question-title{color:#222;font-size:17px}
+body.wiki-mode .answer-state,body.wiki-mode .answer-state.unknown{border-radius:6px;background:#e5e5e5;color:#333;font-size:14px;padding:4px 8px}
+body.wiki-mode .question-card summary:after{color:#555}
+body.wiki-mode .question-answer{padding:0 18px 17px}
+body.wiki-mode .question-answer .prose,body.wiki-mode .question-answer .prose p{font-size:16px}
+body.wiki-mode .menu-toggle{color:#333}
+body.wiki-mode a:focus-visible,body.wiki-mode button:focus-visible,body.wiki-mode input:focus-visible,body.wiki-mode select:focus-visible{outline:2px solid #888;outline-offset:2px}
+@media(max-width:1150px){body.wiki-mode main{padding:28px 26px 44px}body.wiki-mode .reader-layout{grid-template-columns:minmax(0,1fr)}body.wiki-mode .toc{display:none}}
+@media(max-width:760px){body.wiki-mode .sidebar{background:#f7f7f7}body.wiki-mode .topbar{height:58px;padding:0 14px;gap:10px}body.wiki-mode .search-form{width:100%}body.wiki-mode main{padding:22px 16px 38px}body.wiki-mode .page-title h1,body.wiki-mode .wiki-home h1{font-size:24px}body.wiki-mode .page-title p{font-size:15px}body.wiki-mode .wiki-home nav{grid-template-columns:1fr}body.wiki-mode .prose{font-size:16px}body.wiki-mode .prose h2{font-size:21px}body.wiki-mode .prose table{display:block;overflow-x:auto;white-space:normal}}
