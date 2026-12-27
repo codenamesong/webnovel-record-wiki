@@ -69,29 +69,25 @@
   }
   function journal() {
     return `<section class="vscode-window" aria-label="웹소설 기록장">
-      <header class="vs-titlebar"><span class="vs-app-icon">▦</span><strong>웹소설 기록장</strong><span class="vs-project-name">괴담에 떨어져도 출근을 해야 하는구나</span><a href="#home">Wiki 홈</a></header>
+      <header class="vs-titlebar"><strong>웹소설 기록장</strong><span class="vs-project-name">괴담에 떨어져도 출근을 해야 하는구나</span><a href="#home">Wiki</a></header>
       <div class="vs-workbench">
-        <aside class="vs-activity" aria-label="활동"><button class="active" aria-label="탐색기">▤</button><button aria-label="검색">⌕</button></aside>
-        <aside class="vs-explorer"><div class="vs-panel-heading">탐색기</div><div class="vs-section-label">열려 있는 편집기</div><button class="vs-open-file active">▤ <span>기록.md</span></button><div class="vs-section-label vs-folder-label">웹소설 기록</div><div id="journal-items" class="vs-note-files"></div><button type="button" id="journal-new" class="vs-new-note">+ 새 기록</button><div class="vs-explorer-bottom"><a href="#doc/story">사건 흐름</a><a href="#doc/people">인물 관계</a><a href="#doc/world">세계관과 괴담</a></div></aside>
+        <aside class="vs-explorer"><div class="vs-panel-heading"><span>기록</span><button type="button" id="journal-new" class="vs-new-note">+ 새 기록</button></div><div id="journal-items" class="vs-note-files"></div></aside>
         <section class="vs-editor-area">
-          <div class="vs-tabs"><div class="vs-tab active"><span>▤</span>기록.md<button type="button" id="journal-save" title="저장">저장</button></div></div>
-          <div class="vs-editor-toolbar" aria-label="서식"><button type="button" data-format="heading" title="제목">H1</button><button type="button" data-format="bullet" title="목록">☷</button><button type="button" data-wrap="**" title="굵게"><b>B</b></button><button type="button" data-wrap="*" title="기울임"><i>I</i></button><button type="button" data-wrap="~~" title="취소선"><s>S</s></button><button type="button" data-format="quote" title="인용">❞</button></div>
-          <div class="vs-breadcrumb"><span>웹소설 기록</span><span>/</span><strong id="vs-current-file">새 기록</strong></div>
-          <div class="vs-editor-scroll"><div class="vs-gutter" id="editor-gutter" aria-hidden="true">1</div><section class="vs-editor-content" aria-label="메모 편집">
-            <div class="vs-note-heading"><label>작품<input id="note-title" value="괴담에 떨어져도 출근을 해야 하는구나" autocomplete="off"></label><label>회차<input id="note-episode" placeholder="회차" autocomplete="off"></label></div>
-            <textarea id="note-body" spellcheck="false" placeholder="읽은 회차를 기록하세요." aria-label="감상 기록"></textarea><div id="legacy-summary" class="legacy-summary" hidden></div>
-          </section></div>
+          <div class="vs-editor-top"><span>회차 기록</span><button type="button" id="journal-save">저장</button></div>
+          <section class="vs-editor-content" aria-label="메모 편집">
+            <div class="vs-note-heading"><label class="sr-only" for="note-title">작품</label><input id="note-title" value="괴담에 떨어져도 출근을 해야 하는구나" autocomplete="off" aria-label="작품"><label class="sr-only" for="note-episode">회차</label><input id="note-episode" placeholder="회차" aria-label="회차" inputmode="numeric"></div>
+            <textarea id="note-body" spellcheck="false" aria-label="감상 기록"></textarea><div id="legacy-summary" class="legacy-summary" hidden></div>
+          </section>
         </section>
-        <aside class="vs-wiki"><div class="vs-panel-heading">WIKI</div><form id="wiki-question-form"><label class="sr-only" for="wiki-question">질문</label><textarea id="wiki-question" rows="2" placeholder="질문" required></textarea><button type="submit">검색</button></form><div id="wiki-tool-result" class="wiki-tool-result" aria-live="polite"></div></aside>
+        <aside class="vs-wiki"><div class="vs-panel-heading">Wiki</div><form id="wiki-question-form"><label class="sr-only" for="wiki-question">질문</label><textarea id="wiki-question" rows="2" aria-label="Wiki 질문" required></textarea><button type="submit">검색</button></form><div id="wiki-tool-result" class="wiki-tool-result" aria-live="polite"></div></aside>
       </div>
-      <footer class="vs-status"><span id="note-state">브라우저에 저장</span><span id="note-position">줄 1, 열 1</span><span id="note-count">0자</span><span class="vs-status-spacer"></span><span>Markdown</span><span>UTF-8</span></footer>
     </section>`;
   }
 
   function noteList() {
     const list = document.getElementById('journal-items');
     if (!list) return;
-    list.innerHTML = journalNotes.length ? journalNotes.map(note => `<button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')} ${escape(note.title || '제목 없음')}</strong><span>${escape((note.body || '').replace(/\s+/g, ' ').slice(0, 54) || '아직 감상을 적지 않았어요.')}</span><small>${escape(String(note.updated || '').slice(0, 10))}</small></button>`).join('') : '<p class="journal-empty">아직 기록이 없습니다. 새 기록을 만들어 보세요.</p>';
+    list.innerHTML = journalNotes.map(note => `<button type="button" class="journal-item ${note.id === activeNoteId ? 'active' : ''}" data-note-id="${escape(note.id)}"><strong>${escape(note.episode || '회차 미입력')}</strong><span>${escape(note.title || '')}</span></button>`).join('');
   }
 
   function showLegacySummary(note) {
@@ -117,23 +113,13 @@
     document.getElementById('note-title').value = note.title || '';
     document.getElementById('note-episode').value = note.episode || '';
     document.getElementById('note-body').value = note.body || '';
-    document.getElementById('note-state').textContent = '저장된 기록';
     showLegacySummary(note);
     noteList();
     updateNoteStatus();
   }
 
   function updateNoteStatus() {
-    const editor = document.getElementById('note-body');
-    if (!editor) return;
-    const before = editor.value.slice(0, editor.selectionStart);
-    const lines = before.split('\n');
-    document.getElementById('note-position').textContent = `줄 ${lines.length}, 열 ${lines.at(-1).length + 1}`;
-    document.getElementById('note-count').textContent = `${editor.value.length.toLocaleString()}자`;
-    const gutter = document.getElementById('editor-gutter');
-    if (gutter) gutter.textContent = Array.from({length: Math.max(1, editor.value.split('\n').length)}, (_, i) => i + 1).join('\n');
-    const currentFile = document.getElementById('vs-current-file');
-    if (currentFile) currentFile.textContent = document.getElementById('note-episode').value.trim() ? `${document.getElementById('note-episode').value.trim()}화 기록` : '새 기록';
+    return;
   }
 
   function bindJournal() {
@@ -158,7 +144,9 @@
     activeNoteId = id;
     const stored = saveJournalStorage();
     noteList();
-    document.getElementById('note-state').textContent = stored ? '이 브라우저에 저장됨' : '저장 공간을 사용할 수 없음';
+    const saveButton = document.getElementById('journal-save');
+    saveButton.textContent = stored ? '저장됨' : '저장 실패';
+    setTimeout(() => { if (saveButton.isConnected) saveButton.textContent = '저장'; }, 1600);
   }
 
   function startNewNote() {
@@ -166,7 +154,6 @@
     document.getElementById('note-title').value = '괴담에 떨어져도 출근을 해야 하는구나';
     document.getElementById('note-episode').value = '';
     document.getElementById('note-body').value = '';
-    document.getElementById('note-state').textContent = '새 기록. 저장을 눌러 보관';
     showLegacySummary(null);
     noteList();
     updateNoteStatus();
