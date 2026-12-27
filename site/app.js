@@ -166,7 +166,7 @@
     const requestId = `${Date.now()}-${Math.random()}`;
     target.dataset.requestId = requestId;
     const excerpts = result.results.map(item => `<article class="tool-result-card"><div class="tool-file">${escape(item.title)}</div><p>${escape(item.excerpt)}</p><a href="${escape(item.route)}">문서 열기</a></article>`).join('');
-    target.innerHTML = `<div class="wiki-answer-loading" role="status"><span class="wiki-spinner" aria-hidden="true"></span><span class="sr-only">답변 생성 중</span></div>${excerpts}`;
+    target.innerHTML = `<div class="wiki-answer-loading" role="status"><span class="wiki-spinner" aria-hidden="true"></span><span>답변 생성 중</span></div>${excerpts}`;
     if (location.protocol === 'file:') {
       target.innerHTML = excerpts || '<div class="tool-empty">찾지 못했습니다.</div>';
       return;
