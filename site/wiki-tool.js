@@ -13,7 +13,7 @@
 
     const index = wiki.docs.index.text.toLocaleLowerCase();
     const endings = ['에서는', '에게는', '으로는', '이라고', '라고', '에게', '에서', '으로', '까지', '부터', '처럼', '보다', '과', '와', '은', '는', '이', '가', '을', '를', '의', '에', '도', '만'];
-    const stopwords = new Set(['어떤', '무엇', '누구', '무슨', '설명', '알려줘', '알려', '인가', '인가요', '있나요', '있나', '어때', '해줘', '해주세요', '사람', '말']);
+    const stopwords = new Set(['어떤', '무엇', '누구', '무슨', '설명', '알려줘', '알려', '인가', '인가요', '있나요', '있나', '어때', '해줘', '해주세요', '사람', '말', '가장', '최신', '최신화', '최근', '현재', '요즘', '상황', '전개', '진행']);
     const terms = [...new Set((clean.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(term => {
       const ending = endings.find(item => term.length > item.length + 1 && term.endsWith(item));
       return ending ? term.slice(0, -ending.length) : term;

@@ -42,7 +42,7 @@ def wiki_search(query):
         return {"tool": "wiki_search", "query": clean, "documents": []}
     index = (ROOT / "wiki/index.md").read_text(encoding="utf-8").casefold()
     endings = ("에서는", "에게는", "으로는", "이라고", "라고", "에게", "에서", "으로", "까지", "부터", "처럼", "보다", "과", "와", "은", "는", "이", "가", "을", "를", "의", "에", "도", "만")
-    stopwords = {"어떤", "무엇", "누구", "무슨", "설명", "알려줘", "알려", "인가", "인가요", "있나요", "있나", "어때", "해줘", "해주세요", "사람", "말"}
+    stopwords = {"어떤", "무엇", "누구", "무슨", "설명", "알려줘", "알려", "인가", "인가요", "있나요", "있나", "어때", "해줘", "해주세요", "사람", "말", "가장", "최신", "최신화", "최근", "현재", "요즘", "상황", "전개", "진행"}
     terms = []
     for term in re.findall(r"[^\W_]+", clean.casefold(), flags=re.UNICODE):
         ending = next((item for item in endings if len(term) > len(item) + 1 and term.endswith(item)), "")
@@ -106,6 +106,7 @@ def answer_wiki(question):
     instructions = (
         "먼저 질문에서 조사와 말끝을 떼고 인물명·사건명·핵심 개념 2~4개로 짧게 정리해 wiki_search를 호출하세요. "
         "답은 검색된 위키 내용만 근거로 한국어 1~2문장으로 간결하게 씁니다. 질문을 되풀이하거나 배경 설명을 덧붙이지 마세요. "
+        "최신화나 현재 상황 질문에는 자료에서 가장 뒤에 본문이 확인되는 회차와 그 내용을 답하고, 이후 회차가 제목만 있으면 그 범위를 분명히 구분하세요. "
         "관련 파일 경로는 마지막에 한 번만 적습니다. 위키에 없는 내용은 기록에 없다고 짧게 답하고, 소설 지식이나 기억으로 보충하지 마세요."
     )
     client = OpenAI(api_key=api_key, base_url="https://api.upstage.ai/v1")

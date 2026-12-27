@@ -163,30 +163,32 @@
   function runWikiTool(question) {
     const result = window.wikiTool.search(question);
     const target = document.getElementById('wiki-tool-result');
-    if (!result.results.length) {
-      target.innerHTML = '<div class="tool-empty">찾지 못했습니다.</div>';
-      return;
-    }
-    target.innerHTML = `${result.results.map(item => `<article class="tool-result-card"><div class="tool-file">${escape(item.title)}</div><p>${escape(item.excerpt)}</p><a href="${escape(item.route)}">문서 열기</a></article>`).join('')}<div class="wiki-answer-loading"></div>`;
+    const requestId = `${Date.now()}-${Math.random()}`;
+    target.dataset.requestId = requestId;
+    const excerpts = result.results.map(item => `<article class="tool-result-card"><div class="tool-file">${escape(item.title)}</div><p>${escape(item.excerpt)}</p><a href="${escape(item.route)}">문서 열기</a></article>`).join('');
+    target.innerHTML = `<div class="wiki-answer-loading" role="status"><span class="wiki-spinner" aria-hidden="true"></span><span class="sr-only">답변 생성 중</span></div>${excerpts}`;
     if (location.protocol === 'file:') {
-      target.querySelector('.wiki-answer-loading')?.remove();
+      target.innerHTML = excerpts || '<div class="tool-empty">찾지 못했습니다.</div>';
       return;
     }
     fetch('/api/ask-wiki', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
       .then(async response => {
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'Wiki 모델 연결을 사용할 수 없습니다.');
-        if (document.getElementById('wiki-tool-result') !== target) return;
+        if (document.getElementById('wiki-tool-result') !== target || target.dataset.requestId !== requestId) return;
         const sourceLinks = (payload.documents || []).map(path => {
           const hit = result.results.find(item => item.path === path);
-          return `<a href="${escape(hit?.route || '#doc/index')}">${escape(hit?.title || path.split('/').at(-1))}</a>`;
+          const routes = {'wiki/스토리/사건_흐름.md':'#doc/story','wiki/인물/인물_관계.md':'#doc/people','wiki/설정/세계관과_괴담.md':'#doc/world'};
+          const route = hit?.route || routes[path.replace(/^\.\//, '')] || '#doc/index';
+          return `<a href="${escape(route)}">${escape(hit?.title || path.split('/').at(-1).replace(/\.md$/i, ''))}</a>`;
         }).join('  ');
         target.insertAdjacentHTML('afterbegin', `<article class="wiki-answer"><div class="wiki-answer-label">Wiki 답변</div><p>${escape(payload.answer || '답변을 만들지 못했습니다.').replace(/\n/g, '<br>')}</p><div class="wiki-answer-files">${sourceLinks}</div></article>`);
         target.querySelector('.wiki-answer-loading')?.remove();
       })
       .catch(error => {
-        if (document.getElementById('wiki-tool-result') !== target) return;
+        if (document.getElementById('wiki-tool-result') !== target || target.dataset.requestId !== requestId) return;
         target.querySelector('.wiki-answer-loading')?.remove();
+        if (!result.results.length) target.innerHTML = '<div class="tool-empty">답변을 불러오지 못했습니다.</div>';
       });
   }
 
