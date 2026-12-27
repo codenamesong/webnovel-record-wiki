@@ -128,8 +128,11 @@ def main():
         header = text.split("========== RAW 본문 시작 ==========", 1)[0]
         sid = re.search(r"^자료 ID: (.+)$", header, re.M).group(1).strip()
         title = re.search(r"^문서 제목: (.+)$", header, re.M).group(1).strip()
-        revision = re.search(r"r\d+", re.search(r"^버전 식별자: (.+)$", header, re.M).group(1)).group()
-        digest = re.search(r"^원본 첨부 파일 SHA-256: (.+)$", header, re.M).group(1).strip()
+        version_label = re.search(r"^버전 식별자: (.+)$", header, re.M).group(1).strip()
+        revision_match = re.search(r"r\d+", version_label)
+        revision = revision_match.group() if revision_match else version_label
+        digest_match = re.search(r"^(?:원본 첨부 파일|사용자 제공 본문) SHA-256: (.+)$", header, re.M)
+        digest = digest_match.group(1).strip() if digest_match else "미기록"
         sources[path.relative_to(ROOT).as_posix()] = sid
         raw.append({"id": sid, "title": title, "label": path.parent.name, "revision": revision, "hash": digest, "text": text, "filename": path.name, "lines": len(text.splitlines())})
     docs = {}
@@ -144,7 +147,7 @@ def main():
         answer = body.split("**", 2)[2].strip().replace("기대 답변:", "답변:", 1)
         html, _, _ = render(answer, "wiki/index.md", sources)
         questions.append({"id": number, "known": state == "답 있음", "question": q, "html": html})
-    assert len(raw) == 5 and len(questions) == 3
+    assert len(raw) >= 5 and len(questions) == 3
     payload = {"builtAt": datetime.now().astimezone().isoformat(), "docs": docs, "sources": raw, "questions": questions}
     serialized = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     (SITE / "wiki-data.js").write_text("window.WIKI_DATA = " + serialized + ";\n", encoding="utf-8")

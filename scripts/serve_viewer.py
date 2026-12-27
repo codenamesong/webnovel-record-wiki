@@ -81,6 +81,9 @@ def wiki_search(query):
         excerpt = re.sub(r"\s+", " ", content[start:position + 165]).strip()
         documents.append({"title": title, "path": repository_path, "content": content, "excerpt": excerpt, "score": score})
     documents.sort(key=lambda item: item["score"], reverse=True)
+    if documents:
+        minimum_relevant_score = max(4, documents[0]["score"] * 0.6)
+        documents = [document for document in documents if document["score"] >= minimum_relevant_score]
     return {"tool": "wiki_search", "query": clean, "documents": documents[:2]}
 
 
