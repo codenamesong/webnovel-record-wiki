@@ -242,7 +242,7 @@
     if(e.target.matches('.line-jump')){e.preventDefault();document.querySelectorAll('.source-line.selected').forEach(el=>el.classList.remove('selected'));const row=document.getElementById('line-'+document.getElementById('line-input').value);if(row){row.classList.add('selected');row.scrollIntoView({behavior:'smooth',block:'center'});}}
     if(e.target.matches('#wiki-question-form')){e.preventDefault();runWikiTool(document.getElementById('wiki-question').value.trim());}
   });
-  document.addEventListener('input',e=>{if(e.target.id==='note-body'||e.target.id==='note-episode')updateNoteStatus();if(e.target.id==='note-body'){const state=document.getElementById('note-state');if(state)state.textContent='수정 중. 저장을 눌러 보관';}});
+  document.addEventListener('input',e=>{if(e.target.id==='note-body'||e.target.id==='note-episode')updateNoteStatus();if(e.target.id==='note-body'){const state=document.getElementById('note-state');if(state)state.textContent='수정 중. 저장을 눌러 보관';}if(e.target.id==='wiki-question'){e.target.style.height='auto';e.target.style.height=Math.min(Math.max(e.target.scrollHeight,86),140)+'px';}});
   document.addEventListener('keyup',e=>{if(e.target.id==='note-body')updateNoteStatus();});
   window.addEventListener('hashchange',route);route();
 })();
