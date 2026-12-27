@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>괴담출근 스토리 위키</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="wiki-answer.css">
+  <link rel="stylesheet" href="journal-plain.css">
+  <link rel="stylesheet" href="neutral.css">
+  <script src="wiki-data.js" defer></script>
+  <script src="wiki-tool.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="위키 탐색">
+    <a class="brand" href="#home"><span class="brand-symbol">W</span><span>괴담출근<span class="brand-sub">STORY ARCHIVE</span></span></a>
+    <div class="sidebar-rule"></div>
+    <p class="nav-label">위키 읽기</p>
+    <nav>
+      <a data-route="home" href="#home"><span class="nav-icon">⌂</span>시작하기</a>
+      <a data-route="doc/story" href="#doc/story"><span class="nav-icon">01</span>사건 흐름</a>
+      <a data-route="doc/people" href="#doc/people"><span class="nav-icon">02</span>인물 관계</a>
+      <a data-route="doc/world" href="#doc/world"><span class="nav-icon">03</span>세계관과 괴담</a>
+    </nav>
+    <p class="nav-label spaced">자료와 검증</p>
+    <nav>
+      <a data-route="sources" href="#sources"><span class="nav-icon">▤</span>원문 보관함<span class="nav-count">5</span></a>
+      <a data-route="questions" href="#questions"><span class="nav-icon">?</span>검증 질문<span class="nav-count">3</span></a>
+      <a data-route="doc/log" href="#doc/log"><span class="nav-icon">↻</span>변경 기록</a>
+    </nav>
+    <p class="nav-label spaced">나의 독서</p>
+    <nav>
+      <a data-route="journal" href="#journal"><span class="nav-icon">✎</span>웹소설 기록장</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span>내 컴퓨터에서 읽는 위키<p>나무위키 기록 기반, 전체 스포일러</p><a href="#doc/sources">출처와 확인 범위 ↗</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      <div class="breadcrumb">LLM WIKI<span>/</span><strong id="breadcrumb">시작하기</strong></div>
+      <form class="search-form" role="search"><label class="sr-only" for="global-search">위키 내용 검색</label><span aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="위키 내용 검색" autocomplete="off"><kbd>Ctrl K</kbd><button type="submit">검색</button></form>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="page-footer">나무위키 해당 문서 기여자들, CC BY-NC-SA 2.0 KR<span>확인되지 않은 이야기는 채우지 않습니다.</span></footer>
+  </div>
+</body>
+</html>

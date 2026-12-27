@@ -1,0 +1,63 @@
+body.journal-mode{background:#f1f1f1;color:#202020;font-size:14px;line-height:1.45}
+.journal-mode .sidebar,.journal-mode .topbar,.journal-mode .page-footer{display:none}
+.journal-mode .workspace{margin:0;min-height:100vh}
+.journal-mode main{max-width:none;min-height:100vh;margin:0;padding:0}
+.journal-mode .notepad-window{width:100%;min-height:100vh;border:0;border-radius:0;box-shadow:none;background:#fff;color:#202020}
+.notepad-titlebar{height:46px;flex:0 0 46px;display:flex;align-items:center;gap:12px;padding:0 18px;background:#f1f1f1;border-bottom:1px solid #dedede;font-size:14px}
+.notepad-titlebar strong{font-weight:600}.notepad-work-title{margin-left:8px;color:#5b5b5b}.notepad-titlebar>a{margin-left:auto;padding:5px 10px;border:1px solid #d5d5d5;border-radius:3px;color:#333;font-size:13px}.notepad-titlebar>a:hover{background:#e7e7e7}
+.journal-mode .notepad-toolbar{height:48px;flex:0 0 48px;padding:0 16px;gap:8px;background:#fff;border-bottom:1px solid #dedede}
+.journal-mode .notepad-toolbar button{height:32px;min-width:36px;font-size:15px;color:#202020}.journal-mode .notepad-toolbar button:hover{background:#ededed}
+.journal-mode .toolbar-separator{height:22px;border-color:#d5d5d5;margin:0 4px}
+.journal-mode .save-note{height:32px;padding:0 14px;border:1px solid #d1d1d1;border-radius:3px;background:#f8f8f8;color:#202020;font-size:14px;font-weight:500}
+.journal-mode .save-note:hover{background:#e9e9e9}
+.journal-mode .journal-layout{grid-template-columns:240px minmax(340px,1fr) 350px;min-height:calc(100vh - 126px);flex:1}
+.journal-mode .journal-list{background:#f7f7f7;border-right:1px solid #dedede}
+.journal-mode .journal-list-head{height:52px;padding:0 14px;border-bottom:1px solid #dedede}
+.journal-mode .journal-list-head strong{font-size:14px;font-weight:500;color:#333}
+.journal-mode .journal-list-head button{padding:6px 10px;border:1px solid #d1d1d1;border-radius:3px;background:#fff;color:#222;font-size:13px}
+.journal-mode .journal-item{padding:12px 14px;border-bottom:1px solid #e3e3e3;color:#202020}
+.journal-mode .journal-item.active{padding-left:11px;background:#e9e9e9;border-left:3px solid #777}
+.journal-mode .journal-item strong{font-size:13px;font-weight:500}
+.journal-mode .journal-item span{font-size:13px;color:#555;margin-top:6px}
+.journal-mode .journal-item small{font-size:12px;color:#666;margin-top:6px}
+.journal-mode .journal-empty{font-size:13px;color:#555;padding:14px}
+.journal-mode .journal-editor{background:#fff}
+.journal-mode .journal-fields{align-items:center;gap:18px;padding:15px 22px 12px;border-bottom:1px solid #e6e6e6}
+.journal-mode .journal-fields label{font-size:13px;color:#444;gap:5px}
+.journal-mode .journal-fields input{font-size:14px;color:#202020;padding:5px 1px;border-color:#d8d8d8}
+.journal-mode .journal-fields label:nth-child(2){max-width:105px}
+.journal-mode .journal-editor>textarea{min-height:420px;padding:26px 24px;font-size:15px;line-height:1.8;color:#202020}
+.journal-mode .journal-editor>textarea::placeholder{color:#777}
+.journal-mode .legacy-summary{padding:14px 22px;background:#fafafa;border-color:#dedede;max-height:190px}
+.journal-mode .legacy-summary-title{font-size:13px;font-weight:500;color:#333;margin-bottom:8px}
+.journal-mode .legacy-summary section{min-width:30%}
+.journal-mode .legacy-summary section>strong{font-size:12px;color:#444}
+.journal-mode .legacy-summary ul{font-size:12px;line-height:1.6;color:#333}
+.journal-mode .wiki-assistant{padding:17px 18px;background:#fff;border-left:1px solid #dedede}
+.journal-mode .wiki-assistant-head{padding:0 0 12px;border-bottom:1px solid #dedede}
+.journal-mode .wiki-assistant-head strong{font-size:15px;font-weight:600}
+.journal-mode .wiki-assistant form{padding:14px 0 12px}
+.journal-mode .wiki-assistant form label{font-size:13px;color:#333;margin-bottom:6px}
+.journal-mode .wiki-assistant form textarea{min-height:72px;padding:9px;border:1px solid #cfcfcf;border-radius:2px;font:14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;color:#202020}
+.journal-mode .wiki-assistant form textarea::placeholder{color:#777}
+.journal-mode .wiki-assistant form button{height:36px;padding:0 12px;margin-top:9px;border:1px solid #cfcfcf;border-radius:2px;background:#f4f4f4;color:#202020;text-align:center;font-size:14px}
+.journal-mode .wiki-assistant form button:hover{background:#e8e8e8}
+.journal-mode .wiki-privacy{font-size:12px;color:#555;line-height:1.5;margin-top:9px}
+.journal-mode .wiki-tool-result{max-height:calc(100vh - 255px);overflow:auto}
+.journal-mode .tool-call{font-size:13px;color:#333;margin:5px 0 10px}
+.journal-mode .tool-call b{font-size:13px;color:#222}
+.journal-mode .tool-dot{display:none}
+.journal-mode .tool-result-card{padding:10px 0;border:0;border-bottom:1px solid #e2e2e2;border-radius:0;background:#fff;margin:0}
+.journal-mode .tool-file{font:12px/1.5 Consolas,"Malgun Gothic",monospace;color:#555;overflow-wrap:anywhere}
+.journal-mode .tool-result-card p{font-size:13px;line-height:1.65;color:#222;margin:7px 0}
+.journal-mode .tool-result-card a{font-size:13px;color:#333;text-decoration:underline;text-underline-offset:2px;font-weight:400}
+.journal-mode .tool-empty,.journal-mode .wiki-answer-loading{font-size:13px;color:#444;line-height:1.6;padding:10px 0}
+.journal-mode .wiki-answer{padding:12px 0;background:#fff;border:0;border-top:1px solid #d5d5d5;border-radius:0;margin:0}
+.journal-mode .wiki-answer-label{font-size:14px;font-weight:600;color:#222}
+.journal-mode .wiki-answer>p{font-size:14px;line-height:1.7;color:#202020;margin:8px 0}
+.journal-mode .wiki-answer-files{font-size:13px;line-height:1.6;color:#333}
+.journal-mode .wiki-answer-files a{color:#222}
+.journal-mode .notepad-status{height:32px;flex:0 0 32px;gap:18px;padding:0 15px;background:#f7f7f7;border-top:1px solid #dedede;color:#444;font-size:12px}
+.journal-mode .notepad-status span+span{border-color:#d8d8d8;padding-left:14px}
+@media(max-width:1100px){.journal-mode .journal-layout{grid-template-columns:210px minmax(300px,1fr)}.journal-mode .wiki-assistant{grid-column:1/-1;border-left:0;border-top:1px solid #dedede;display:grid;grid-template-columns:210px minmax(250px,350px) minmax(0,1fr);gap:16px;align-items:start}.journal-mode .wiki-assistant-head{border:0;padding:8px 0}.journal-mode .wiki-assistant form{padding:0}.journal-mode .wiki-tool-result{max-height:260px}}
+@media(max-width:680px){.journal-mode .journal-layout{grid-template-columns:1fr}.journal-mode .journal-list{border-right:0;border-bottom:1px solid #dedede;max-height:185px;overflow:auto}.journal-mode .journal-list-head{height:46px}.journal-mode .journal-item{padding:8px 12px}.journal-mode .journal-item.active{padding-left:9px}.journal-mode .journal-editor>textarea{min-height:300px;padding:18px 15px}.journal-mode .journal-fields{padding:12px 15px}.journal-mode .wiki-assistant{display:block;padding:14px 15px}.journal-mode .wiki-assistant-head{border-bottom:1px solid #dedede;padding-bottom:10px}.journal-mode .wiki-assistant form{padding:12px 0}.journal-mode .wiki-tool-result{max-height:300px}.journal-mode .notepad-titlebar{padding:0 10px}.journal-mode .notepad-work-title{display:none}.journal-mode .notepad-toolbar{padding:0 8px;gap:3px}}

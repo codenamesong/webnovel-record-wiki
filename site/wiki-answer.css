@@ -1,0 +1,7 @@
+.wiki-privacy{display:block;font-size:8px;color:#999f99;line-height:1.5;margin-top:7px}
+.wiki-answer-loading{font-size:9px;color:#8a948b;line-height:1.7;padding:8px 2px}
+.wiki-answer{border:1px solid #dce6dc;border-radius:5px;background:#f4f8f3;padding:10px;margin-bottom:10px}
+.wiki-answer-label{font-size:9px;color:#4d6c55;font-weight:700}
+.wiki-answer>p{font-size:11px;line-height:1.8;color:#39443a;margin:8px 0}
+.wiki-answer-files{font-size:8px;line-height:1.7;color:#747e75;overflow-wrap:anywhere}
+.wiki-answer-files a{color:#4d7052;text-decoration:underline}

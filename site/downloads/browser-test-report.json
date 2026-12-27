@@ -1,0 +1,72 @@
+{
+  "testedAt": "2026-12-26T18:50:54.018Z",
+  "url": "http://127.0.0.1:58207/",
+  "tests": [
+    {
+      "name": "오프라인 HTML 실행",
+      "passed": true
+    },
+    {
+      "name": "웹 첫 화면 표시",
+      "passed": true
+    },
+    {
+      "name": "이강헌 검색 → 인물 관계 1건",
+      "passed": true
+    },
+    {
+      "name": "각주 → 줄거리 원문 이동",
+      "passed": true
+    },
+    {
+      "name": "원문 573행 이동",
+      "passed": true,
+      "evidence": "소원권 수령 205~208화"
+    },
+    {
+      "name": "원문 다운로드 바이트 일치",
+      "passed": true,
+      "bytes": 192996
+    },
+    {
+      "name": "검증 질문 2개 답 있음·1개 답 없음 표시",
+      "passed": true
+    },
+    {
+      "name": "사건 흐름 표·각주·고유 ID 검증",
+      "passed": true,
+      "duplicateIds": [],
+      "footnotes": 19,
+      "tables": 1
+    },
+    {
+      "name": "인물 관계 표·각주·고유 ID 검증",
+      "passed": true,
+      "duplicateIds": [],
+      "footnotes": 21,
+      "tables": 4
+    },
+    {
+      "name": "세계관과 괴담 표·각주·고유 ID 검증",
+      "passed": true,
+      "duplicateIds": [],
+      "footnotes": 18,
+      "tables": 6
+    },
+    {
+      "name": "미기록 검색어 0건 처리",
+      "passed": true
+    },
+    {
+      "name": "질문 근거 → 인물 문서의 해당 절 이동",
+      "passed": true
+    },
+    {
+      "name": "브라우저 콘솔 오류 없음",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "completedAt": "2026-12-26T18:51:52.959Z",
+  "passed": true
+}

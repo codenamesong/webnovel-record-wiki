@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+record-app/
+outputs/llm-wiki-assignment-b.zip
+outputs/viewer-*.log
+outputs/viewer-server*.json
+outputs/viewer-server*.pid

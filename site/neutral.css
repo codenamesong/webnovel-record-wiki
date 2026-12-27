@@ -1,0 +1,22 @@
+:root{--paper:#f1f1f1;--white:#fff;--ink:#202020;--muted:#606060;--line:#dedede;--red:#353535;--green:#4a4a4a;--soft:#ededed}
+body{background:var(--paper);color:var(--ink)}
+.sidebar,.topbar{background:#fff;border-color:#dedede}
+.brand-symbol{background:#333;color:#fff}
+.brand-symbol span{color:#ddd}
+.sidebar nav a{color:#444}
+.sidebar nav a:hover,.sidebar nav a.active,.search-form button{background:#ededed;color:#202020}
+.nav-icon,.sidebar-bottom,.sidebar-bottom p,.sidebar-bottom>a{color:#555}
+.search-form,.search-form kbd,.source-controls select,.source-controls button,.line-jump input,.line-jump button{background:#fff;border-color:#d5d5d5;color:#333}
+.eyebrow,.hero h1 em,.source-card>a{color:#333}
+.eyebrow:before{background:#777}
+.tag,.tag.warn,.answer-state,.answer-state.unknown{background:#ededed;color:#333}
+.source-line:target,.source-line.selected,.highlight-target{background:#e8e8e8}
+.raw-view,.source-card,.question-card,.doc-card,.wiki-answer{background:#fff}
+.question-number,.question-card summary:after,.license-note{color:#555}
+.question-card,.source-card,.doc-card,.raw-view{border-color:#dedede}
+.wiki-home{max-width:760px;padding:8px 0}
+.wiki-home h1{font-size:28px;font-weight:600;margin:0 0 22px;letter-spacing:-.5px}
+.wiki-home nav{display:grid;grid-template-columns:1fr;max-width:420px;border-top:1px solid #d8d8d8}
+.wiki-home nav a{padding:13px 2px;border-bottom:1px solid #d8d8d8;font-size:16px}
+.wiki-home nav a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.wiki-home h1{font-size:24px}.wiki-home nav a{font-size:15px}}

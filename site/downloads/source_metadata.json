@@ -1,0 +1,107 @@
+[
+  {
+    "source_id": "note-01",
+    "title": "괴담에 떨어져도 출근을 해야 하는구나",
+    "local_path": "raw/작품/note-01.txt",
+    "requested_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98",
+    "uuid_from_user": null,
+    "checked_at": "2026-12-26T18:33:15.903789+00:00",
+    "status": 200,
+    "response_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98",
+    "content_type": "text/html; charset=utf-8",
+    "html_title": "괴담에 떨어져도 출근을 해야 하는구나 - 나무위키",
+    "html_sha256": "A835C9745914F0C43A6E0A277E938946CBA43ABA89B83913CA518D26CD90A465",
+    "html_bytes": 166314,
+    "time_datetime_attributes": [
+      "2026-12-24T05:12:10.000Z"
+    ],
+    "license_text": "이 저작물은 CC BY-NC-SA 2.0 KR 에 따라 이용할 수 있습니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)",
+    "attribution_text": "기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/kr/",
+    "raw_body_changed": false
+  },
+  {
+    "source_id": "note-02",
+    "title": "괴담에 떨어져도 출근을 해야 하는구나/줄거리",
+    "local_path": "raw/줄거리/note-02.txt",
+    "requested_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%A4%84%EA%B1%B0%EB%A6%AC",
+    "uuid_from_user": null,
+    "checked_at": "2026-12-26T18:33:15.978543+00:00",
+    "status": 200,
+    "response_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%A4%84%EA%B1%B0%EB%A6%AC",
+    "content_type": "text/html; charset=utf-8",
+    "html_title": "괴담에 떨어져도 출근을 해야 하는구나/줄거리 - 나무위키",
+    "html_sha256": "41C431CDBE074B997A3BB31E937BB4AD4F4E01A92D47C375E65965B743099E5F",
+    "html_bytes": 508893,
+    "time_datetime_attributes": [
+      "2026-12-16T16:50:19.000Z"
+    ],
+    "license_text": "이 저작물은 CC BY-NC-SA 2.0 KR 에 따라 이용할 수 있습니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)",
+    "attribution_text": "기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/kr/",
+    "raw_body_changed": false
+  },
+  {
+    "source_id": "note-03",
+    "title": "괴담에 떨어져도 출근을 해야 하는구나/등장인물",
+    "local_path": "raw/인물/note-03.txt",
+    "requested_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC?uuid=c5832692-3321-4f98-b50a-828117b87da7",
+    "uuid_from_user": "c5832692-3321-4f98-b50a-828117b87da7",
+    "checked_at": "2026-12-26T18:33:15.242516+00:00",
+    "status": 200,
+    "response_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EB%93%B1%EC%9E%A5%EC%9D%B8%EB%AC%BC?uuid=c5832692-3321-4f98-b50a-828117b87da7",
+    "content_type": "text/html; charset=utf-8",
+    "html_title": "괴담에 떨어져도 출근을 해야 하는구나/등장인물 - 나무위키",
+    "html_sha256": "5C1C6150020EE5373799F0FC78CB58CFF6B37F4E01AD43DE3B98A1E8F197E14F",
+    "html_bytes": 381277,
+    "time_datetime_attributes": [
+      "2026-12-22T17:02:44.000Z"
+    ],
+    "license_text": "이 저작물은 CC BY-NC-SA 2.0 KR 에 따라 이용할 수 있습니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)",
+    "attribution_text": "기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/kr/",
+    "raw_body_changed": false
+  },
+  {
+    "source_id": "note-04",
+    "title": "괴담에 떨어져도 출근을 해야 하는구나/설정",
+    "local_path": "raw/설정/note-04.txt",
+    "requested_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%84%A4%EC%A0%95",
+    "uuid_from_user": null,
+    "checked_at": "2026-12-26T18:33:15.243106+00:00",
+    "status": 200,
+    "response_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%84%A4%EC%A0%95",
+    "content_type": "text/html; charset=utf-8",
+    "html_title": "괴담에 떨어져도 출근을 해야 하는구나/설정 - 나무위키",
+    "html_sha256": "84982A32A940AA2D93CD54C1F63585ECE240426B31A68144F4BEB557E622DD86",
+    "html_bytes": 266266,
+    "time_datetime_attributes": [
+      "2026-12-25T09:20:24.000Z"
+    ],
+    "license_text": "이 저작물은 CC BY-NC-SA 2.0 KR 에 따라 이용할 수 있습니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)",
+    "attribution_text": "기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/kr/",
+    "raw_body_changed": false
+  },
+  {
+    "source_id": "note-05",
+    "title": "괴담에 떨어져도 출근을 해야 하는구나/설정/괴담",
+    "local_path": "raw/괴담/note-05.txt",
+    "requested_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%84%A4%EC%A0%95/%EA%B4%B4%EB%8B%B4?uuid=27f33715-8995-45e3-b0f3-bd58ae19700c",
+    "uuid_from_user": "27f33715-8995-45e3-b0f3-bd58ae19700c",
+    "checked_at": "2026-12-26T18:33:15.241101+00:00",
+    "status": 200,
+    "response_url": "https://namu.wiki/w/%EA%B4%B4%EB%8B%B4%EC%97%90%20%EB%96%A8%EC%96%B4%EC%A0%B8%EB%8F%84%20%EC%B6%9C%EA%B7%BC%EC%9D%84%20%ED%95%B4%EC%95%BC%20%ED%95%98%EB%8A%94%EA%B5%AC%EB%82%98/%EC%84%A4%EC%A0%95/%EA%B4%B4%EB%8B%B4?uuid=27f33715-8995-45e3-b0f3-bd58ae19700c",
+    "content_type": "text/html; charset=utf-8",
+    "html_title": "괴담에 떨어져도 출근을 해야 하는구나/설정/괴담 - 나무위키",
+    "html_sha256": "ED52BF6C10BD1840D21F73B7FE839FC6AAB69C55714D5ED761A5CC488D49A814",
+    "html_bytes": 147577,
+    "time_datetime_attributes": [
+      "2026-11-22T05:55:03.000Z"
+    ],
+    "license_text": "이 저작물은 CC BY-NC-SA 2.0 KR 에 따라 이용할 수 있습니다. (단, 라이선스가 명시된 일부 문서 및 삽화 제외)",
+    "attribution_text": "기여하신 문서의 저작권은 각 기여자에게 있으며, 각 기여자는 기여하신 부분의 저작권을 갖습니다.",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/kr/",
+    "raw_body_changed": false
+  }
+]
