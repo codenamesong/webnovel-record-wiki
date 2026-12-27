@@ -10,6 +10,7 @@ body.wiki-mode .nav-label.spaced{margin-top:20px}
 body.wiki-mode .sidebar nav a{min-height:42px;padding:8px 11px;border-radius:8px;margin:2px 0;color:#333;font-size:16px;font-weight:400;gap:10px}
 body.wiki-mode .sidebar nav a:hover,body.wiki-mode .sidebar nav a.active{background:#e9e9e9;color:#111;font-weight:400}
 body.wiki-mode .nav-icon{color:#666;font-size:14px}
+body.wiki-mode .sidebar nav a[data-route="home"] .nav-icon{-webkit-text-stroke:.55px currentColor}
 body.wiki-mode .nav-count{border:0;background:#e9e9e9;color:#444;font-size:13px;line-height:22px}
 body.wiki-mode .sidebar-bottom{border:0;color:#555;font-size:14px}
 body.wiki-mode .sidebar-bottom p,body.wiki-mode .sidebar-bottom>a{color:#666;font-size:14px}
