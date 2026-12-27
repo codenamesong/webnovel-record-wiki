@@ -121,30 +121,43 @@ def answer_wiki(question):
     )
     used_documents = []
     called_tools = []
+    grounded_documents = []
     for item in response.output:
         if item.type != "function_call":
             continue
-        input_items.append(item)
         arguments = json.loads(item.arguments)
         result = wiki_search(arguments.get("query", question))
         called_tools.append(item.name)
-        used_documents.extend(doc["path"] for doc in result["documents"])
-        input_items.append({
-            "type": "function_call_output",
-            "call_id": item.call_id,
-            "output": json.dumps(result, ensure_ascii=False),
-        })
+        for document in result["documents"]:
+            if document["path"] not in used_documents:
+                used_documents.append(document["path"])
+                grounded_documents.append(document)
     if not called_tools:
         return 502, {"error": "모델이 Wiki 검색 도구를 호출하지 않았습니다."}
+    evidence = "\n\n".join(
+        f"문서: {document['title']}\n파일: {document['path']}\n본문:\n{document['content']}"
+        for document in grounded_documents
+    ) or "검색된 위키 문서가 없습니다."
+    final_instructions = (
+        "질문에 한국어로 1~2문장으로 답합니다. 아래에 제공된 위키 자료만 근거로 사용합니다. "
+        "근거가 없으면 위키에 기록이 없다고 답합니다. 내부 도구 호출, 함수 이름, 특수 토큰, 검색 절차는 출력하지 않습니다. "
+        "답변 뒤에 근거 문서 경로를 괄호로 한 번 표시합니다."
+    )
     final = client.responses.create(
         model=model,
-        instructions=instructions,
-        input=input_items,
-        tools=[tool],
-        tool_choice="none",
+        instructions=final_instructions,
+        input=[{
+            "role": "user",
+            "content": f"질문: {question}\n\n위키 자료:\n{evidence}",
+        }],
     )
+    answer = (final.output_text or "").strip()
+    if not answer or re.search(r"<\|\s*tool_(?:call|arg|result)", answer, flags=re.IGNORECASE):
+        answer = " ".join(document["excerpt"] for document in grounded_documents)
+        if not answer:
+            answer = "위키에 관련 내용이 기록되어 있지 않습니다."
     return 200, {
-        "answer": final.output_text,
+        "answer": answer,
         "tools": called_tools,
         "documents": list(dict.fromkeys(used_documents)),
         "model": model,
