@@ -266,6 +266,7 @@
     const wrapped=e.target.closest('[data-wrap]');if(wrapped)formatSelection('wrap',wrapped.dataset.wrap);
   });
   document.addEventListener('change',e=>{if(e.target.id==='source-select')location.hash='#source/'+e.target.value;});
+  document.addEventListener('keydown',e=>{if(e.target.id==='wiki-question'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.target.form?.requestSubmit();}});
   document.addEventListener('submit',e=>{
     if(e.target.matches('.line-jump')){e.preventDefault();document.querySelectorAll('.source-line.selected').forEach(el=>el.classList.remove('selected'));const row=document.getElementById('line-'+document.getElementById('line-input').value);if(row){row.classList.add('selected');row.scrollIntoView({behavior:'smooth',block:'center'});}}
     if(e.target.matches('#wiki-question-form')){e.preventDefault();runWikiTool(document.getElementById('wiki-question').value.trim());}

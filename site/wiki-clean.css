@@ -1,7 +1,7 @@
-body.wiki-mode{background:#fff;color:#202020;font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65}
+body.wiki-mode{background:#fff;color:#202020;font-family:Limgul12,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.65}
 body.wiki-mode .sidebar{background:#f7f7f7;border:0;padding:24px 16px}
-body.wiki-mode .brand{font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:18px;letter-spacing:0}
-body.wiki-mode .brand-symbol{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:9px;background:#e8e8e8;color:#222;font:700 19px Galmuri9,sans-serif;letter-spacing:0}
+body.wiki-mode .brand{font-family:Limgul12,"Malgun Gothic",sans-serif;font-size:18px;letter-spacing:0}
+body.wiki-mode .brand-symbol{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:9px;background:#e8e8e8;color:#222;font:700 19px Limgul12,sans-serif;letter-spacing:0}
 body.wiki-mode .brand-symbol span{color:#222}
 body.wiki-mode .brand-sub{font-size:11px;letter-spacing:1px;color:#666}
 body.wiki-mode .sidebar-rule{display:none}
@@ -69,7 +69,7 @@ body.wiki-mode .tag,body.wiki-mode .tag.warn{border:0;border-radius:6px;backgrou
 body.wiki-mode .source-controls select,body.wiki-mode .source-controls button,body.wiki-mode .line-jump input,body.wiki-mode .line-jump button{border:0;border-radius:8px;background:#ededed;color:#222;font-family:inherit;font-size:15px}
 body.wiki-mode .source-meta{gap:7px}
 body.wiki-mode .line-jump{flex-wrap:wrap;color:#444;font-size:15px}
-body.wiki-mode .raw-view{border:0;border-radius:10px;background:#f6f6f6;font-family:Galmuri9,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.75}
+body.wiki-mode .raw-view{border:0;border-radius:10px;background:#f6f6f6;font-family:Limgul12,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.75}
 body.wiki-mode .source-line{min-height:26px}
 body.wiki-mode .source-line:target,body.wiki-mode .source-line.selected{background:#e5e5e5}
 body.wiki-mode .line-number{flex-basis:54px;color:#777;font-size:13px}
