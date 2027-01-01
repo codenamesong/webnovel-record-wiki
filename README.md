@@ -46,3 +46,20 @@ Markdown을 수정한 뒤 브라우저 화면을 갱신하려면 `python scripts
 기본 라이선스와 수정 시각은 5개 페이지의 공개 HTML에서 직접 확인했습니다. 별도의 RAW 주소·일부 버전 고정 주소·외부 인용과 삽화의 개별 조건은 확인이 남아 있으며, 세부 상태는 자료 목록에 기록했습니다. 웹 본문과 보관 RAW의 전체 일치·최신성을 확인한 것으로 표시하지 않습니다.
 
 나무위키 해당 문서 기여자들에게 출처를 표시합니다. 저장소 규칙에 따른 요약 배포 조건은 CC BY-NC-SA 2.0 KR이며, 원문에 표시된 별도 라이선스·인용 조건은 구분해 확인해야 합니다.
+
+## 화면과 백엔드 배포
+
+- [검색 화면 · Vercel](https://hw-llmwiki-front.vercel.app/)
+- [백엔드 상태 확인 · Google Compute Engine](http://8.230.24.131:8002/health)
+
+### 실행 화면
+
+![소원권 검색 결과와 note-02 원문 출처](outputs/screenshots/07-vercel-wiki-search.jpg)
+
+### 검색 요청 경로
+
+브라우저는 Vercel의 Next.js 서버에 검색어를 보냅니다. Next.js 서버가 환경 변수에서 서비스 키를 읽고 `X-API-Key` 헤더를 붙여 VM의 FastAPI에 요청합니다. 이 구조로 인증 키를 서버에만 보관하고, 브라우저에는 검색 결과와 출처만 전달합니다.
+
+### 이력서 한 줄
+
+Next.js와 FastAPI로 개발한 위키 검색 서비스를 Vercel과 Google Compute Engine에 분리 배포하고, 서버 간 API 키 인증과 검색 결과의 원문 출처 표시를 구현했습니다.
