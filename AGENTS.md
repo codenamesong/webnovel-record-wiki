@@ -49,3 +49,9 @@ sources:
 - 원본 내용이 기존 위키와 모순되면 덮어쓰지 않고, 두 내용과 출처를 보여 준 뒤 처리 방법을 묻습니다.
 - 나무위키 자료를 저장소에 복제할 때는 CC BY-NC-SA 2.0 KR 조건을 표시하고 출처를 연결합니다. 원문 내 외부 자료는 별도 조건을 확인합니다.
 - 목차와 변경 기록은 문서 변경과 함께 갱신합니다.
+
+## FastAPI 검색 백엔드
+
+- 프로젝트 루트의 `.env`에 `SERVICE_API_KEY`와 `API_URL=http://127.0.0.1:8000`을 설정합니다.
+- `uv sync --locked`로 의존성을 설치하고 `uv run uvicorn main:app --reload --env-file .env`로 실행합니다.
+- VS Code REST Client에서 [requests.http](requests.http)를 열어 상태와 검색 요청을 확인합니다. 검색 계약은 [API 명세](docs/api-spec.md)를 참고합니다.

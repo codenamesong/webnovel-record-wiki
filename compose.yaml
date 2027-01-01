@@ -1,0 +1,11 @@
+name: hw-llmwiki
+
+services:
+  wiki-api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8002:8000"
+    env_file:
+      - path: .env
+        format: raw

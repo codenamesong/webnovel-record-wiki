@@ -1,0 +1,47 @@
+# VS Code REST Client는 이 파일과 같은 폴더의 .env를 읽습니다.
+@host = {{$dotenv API_URL}}
+@serviceApiKey = {{$dotenv SERVICE_API_KEY}}
+
+### 상태 확인 · 200
+GET {{host}}/health
+
+### 키 없이 검색 · 401
+POST {{host}}/api/search
+Content-Type: application/json
+
+{"query":"소원권"}
+
+### 잘못된 키로 검색 · 401
+POST {{host}}/api/search
+Content-Type: application/json
+X-API-Key: incorrect-key
+
+{"query":"소원권"}
+
+### 문단과 출처 검색 · 200
+POST {{host}}/api/search
+Content-Type: application/json
+X-API-Key: {{serviceApiKey}}
+
+{"query":"소원권"}
+
+### 상충된 기록 확인 · 200
+POST {{host}}/api/search
+Content-Type: application/json
+X-API-Key: {{serviceApiKey}}
+
+{"query":"이강헌 근무 이력"}
+
+### 검색 결과 없음 · 200, results가 빈 배열
+POST {{host}}/api/search
+Content-Type: application/json
+X-API-Key: {{serviceApiKey}}
+
+{"query":"토성우주정거장"}
+
+### 공백 검색어 · 422
+POST {{host}}/api/search
+Content-Type: application/json
+X-API-Key: {{serviceApiKey}}
+
+{"query":"   "}
